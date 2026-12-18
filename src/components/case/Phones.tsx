@@ -110,10 +110,10 @@ export function Flow({ steps }: { steps: Item[] }) {
   return (
     <Panel className="py-8 sm:py-12">
       <div className="overflow-x-auto px-4 pb-2 sm:px-8 [scrollbar-width:thin]">
-        <ol className="flex min-w-[720px] items-start">
+        <ol className="mx-auto flex w-max items-start">
           {steps.map((s, i) => (
             <Fragment key={s.name}>
-              <li className="w-0 flex-1">
+              <li className="w-[120px] shrink-0 sm:w-[124px]">
                 <Reveal delay={i * 0.06}>
                   <Phone name={s.name} alt={s.alt} sizes="200px" />
                   <p className="mt-4 text-center text-xs font-semibold tabular-nums text-faint">
@@ -133,6 +133,13 @@ export function Flow({ steps }: { steps: Item[] }) {
           ))}
         </ol>
       </div>
+      {/* Phones show only part of the row, so tell people it scrolls. */}
+      <p className="mt-4 flex items-center justify-center gap-2 text-xs text-faint sm:hidden">
+        Swipe to see every step
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </svg>
+      </p>
     </Panel>
   );
 }

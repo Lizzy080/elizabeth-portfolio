@@ -204,13 +204,13 @@ export function FundspaceCaseStudy() {
                 label: "Home",
                 before: "draft-home",
                 after: "home",
-                why: "The folder-shaped wallet read like a file, not money, so I centred the balance on a plain background.",
+                why: "The first version's style didn't match the rest of the product, so I reworked it for a more cohesive, polished look.",
               },
               {
                 label: "Your Spaces",
                 before: "draft-spaces",
                 after: "spaces",
-                why: "The card tucked behind each Space added noise, so cards became a faint tint with a ruler-style progress bar.",
+                why: "I added a ruler-style progress bar to give the cards more movement and match the new visual style.",
               },
             ].map((p, i) => (
               <Reveal key={p.label} delay={i * 0.08}>
@@ -237,17 +237,17 @@ export function FundspaceCaseStudy() {
           <div className="mt-16">
             <Eyebrow>What didn&apos;t work</Eyebrow>
             <p className="mt-4 max-w-2xl leading-relaxed text-muted">
-              I planned a Transactions page and an Insights page as two separate tabs. Then I
-              realised transactions don&apos;t need their own page: each Space already shows what
-              went in and out of it. My research pointed to Insights as the more useful tab, because
-              it shows how your money has done over time. So the tab went to Insights, and
-              transactions moved into each Space.
+              I first planned a Transactions tab. Then I realised transactions don&apos;t need their
+              own page: each Space already shows what went in and out of it. My research pointed to
+              Analytics as the more useful tab, because it sums up everything about your money and
+              how it has done over time. So the tab became Analytics, and transactions moved into
+              each Space.
             </p>
             <Reveal className="mt-8">
               <div className="rounded-[24px] bg-surface px-5 pb-6 pt-8"><div className="mx-auto grid max-w-md grid-cols-2 gap-4 sm:gap-8">
                 {[
                   { name: "detail-budget", alt: "A Space with its own transactions", label: "Transactions, inside each Space" },
-                  { name: "insights", alt: "Insights", label: "Insights, in the tab bar" },
+                  { name: "analytics", alt: "Analytics", label: "Analytics, in the tab bar" },
                 ].map((p) => (
                   <figure key={p.name}>
                     <Phone name={p.name} alt={p.alt} sizes="240px" />
@@ -273,15 +273,6 @@ export function FundspaceCaseStudy() {
                 src={`${m}/onboarding.mp4`}
                 poster={`${m}/onboarding.jpg`}
                 label="Fundspace onboarding: splash and three intro screens"
-              />
-              <PhoneGrid
-                cols={4}
-                items={[
-                  { name: "ob-splash", alt: "Splash" },
-                  { name: "ob-1", alt: "Intro: Before you spend, make a plan" },
-                  { name: "ob-2", alt: "Intro: Give every naira a place to go" },
-                  { name: "ob-3", alt: "Intro: A little guidance goes a long way" },
-                ]}
               />
             </figure>
 
@@ -319,13 +310,6 @@ export function FundspaceCaseStudy() {
                   { name: "confirm-savings", alt: "Check and confirm" },
                   { name: "confirm-loading", alt: "Creating your Space" },
                   { name: "confirm-success", alt: "Success" },
-                ]}
-              />
-              <PhoneGrid
-                cols={2}
-                items={[
-                  { name: "create-budget", alt: "Budget form" },
-                  { name: "confirm-budget", alt: "Check and confirm, budget" },
                 ]}
               />
             </figure>
