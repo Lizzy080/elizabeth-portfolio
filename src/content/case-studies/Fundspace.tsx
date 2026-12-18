@@ -233,6 +233,30 @@ export function FundspaceCaseStudy() {
               </Reveal>
             ))}
           </div>
+
+          <div className="mt-16">
+            <Eyebrow>What didn&apos;t work</Eyebrow>
+            <p className="mt-4 max-w-2xl leading-relaxed text-muted">
+              I planned a Transactions page and an Insights page as two separate tabs. Then I
+              realised transactions don&apos;t need their own page: each Space already shows what
+              went in and out of it. My research pointed to Insights as the more useful tab, because
+              it shows how your money has done over time. So the tab went to Insights, and
+              transactions moved into each Space.
+            </p>
+            <Reveal className="mt-8">
+              <div className="rounded-[24px] bg-surface px-5 pb-6 pt-8"><div className="mx-auto grid max-w-md grid-cols-2 gap-4 sm:gap-8">
+                {[
+                  { name: "detail-budget", alt: "A Space with its own transactions", label: "Transactions, inside each Space" },
+                  { name: "insights", alt: "Insights", label: "Insights, in the tab bar" },
+                ].map((p) => (
+                  <figure key={p.name}>
+                    <Phone name={p.name} alt={p.alt} sizes="240px" />
+                    <figcaption className="mt-3 text-center text-sm text-muted">{p.label}</figcaption>
+                  </figure>
+                ))}
+              </div></div>
+            </Reveal>
+          </div>
         </Chapter>
 
         {/* ── Final screens ────────────────────────────── */}
@@ -257,18 +281,6 @@ export function FundspaceCaseStudy() {
                   { name: "ob-1", alt: "Intro: Before you spend, make a plan" },
                   { name: "ob-2", alt: "Intro: Give every naira a place to go" },
                   { name: "ob-3", alt: "Intro: A little guidance goes a long way" },
-                ]}
-              />
-            </figure>
-
-            <figure className="space-y-5">
-              <p className="font-medium">Sign up</p>
-              <PhoneGrid
-                cols={3}
-                items={[
-                  { name: "auth-signup", alt: "Create your account" },
-                  { name: "auth-verify", alt: "Verify your email" },
-                  { name: "auth-login", alt: "Welcome back, log in" },
                 ]}
               />
             </figure>
@@ -324,8 +336,6 @@ export function FundspaceCaseStudy() {
                 steps={[
                   { name: "add", alt: "Add money" },
                   { name: "add-source", alt: "Choose source" },
-                  { name: "add-from-space", alt: "From a Space" },
-                  { name: "add-loading", alt: "Adding money" },
                   { name: "add-success", alt: "Success" },
                 ]}
               />
@@ -334,13 +344,10 @@ export function FundspaceCaseStudy() {
             <figure className="space-y-5">
               <p className="font-medium">Send money</p>
               <PhoneGrid
-                cols={6}
+                cols={3}
                 items={[
                   { name: "send", alt: "Recipient" },
-                  { name: "send-filled", alt: "Recipient filled" },
-                  { name: "send-amount", alt: "Amount" },
                   { name: "send-confirm", alt: "Confirm transfer" },
-                  { name: "send-sending", alt: "Sending" },
                   { name: "send-success", alt: "Success" },
                 ]}
               />

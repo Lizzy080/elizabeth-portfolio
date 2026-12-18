@@ -24,7 +24,8 @@ export default function HomePage() {
             />
             <div>
               <p className="text-lg font-semibold leading-tight">{person.name}</p>
-              <p className="text-muted">{person.role} · open to internships and junior roles</p>
+              <p className="text-muted">{person.role} · Fintech &amp; AI · Lagos, Nigeria
+                <span className="block sm:inline"><span className="hidden sm:inline"> · </span>Open to internships and junior roles</span></p>
             </div>
           </Reveal>
 
